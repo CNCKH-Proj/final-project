@@ -1,16 +1,64 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './FarmerDashboard.css';
 
 const FarmerDashboard = () => {
   const navigate = useNavigate();
+  const [userData, setUserData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [farmerStats, setFarmerStats] = useState({
+    totalListings: 0,
+    activeContracts: 0,
+    cropShares: 0,
+    totalEarnings: '₹0'
+  });
 
-  // Sample data
-  const farmerStats = {
-    totalListings: 12,
-    activeContracts: 5,
-    cropShares: 3,
-    totalEarnings: '₹2,45,000'
+  // Fetch user data from localStorage and database
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        // Get user data from localStorage (set during login/signup)
+        const storedUser = JSON.parse(localStorage.getItem('user'));
+        
+        if (storedUser) {
+          setUserData(storedUser);
+          
+          // If you want to fetch fresh data from the database, you can call your backend API here
+          // For now, we'll use the stored data and simulate some stats
+          setFarmerStats({
+            totalListings: 12,
+            activeContracts: 5,
+            cropShares: 3,
+            totalEarnings: '₹2,45,000'
+          });
+        } else {
+          // If no user data found, redirect to login
+          navigate('/login');
+        }
+      } catch (error) {
+        console.error('Error fetching user data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserData();
+  }, [navigate]);
+
+  // Function to get display name
+  const getDisplayName = () => {
+    if (!userData) return 'Farmer';
+    
+    // Return username if available, otherwise use email
+    return userData.username || userData.email?.split('@')[0] || 'Farmer';
+  };
+
+  // Function to get user initials for avatar
+  const getUserInitials = () => {
+    if (!userData) return 'F';
+    
+    const name = userData.username || userData.email || 'Farmer';
+    return name.charAt(0).toUpperCase();
   };
 
   const handleSellCrops = () => {
@@ -18,14 +66,24 @@ const FarmerDashboard = () => {
   };
 
   const handleContractFarming = () => {
-    // You can add navigation for other actions later
     console.log('Contract farming clicked');
   };
 
   const handleCropShares = () => {
-    // You can add navigation for other actions later
     console.log('Crop shares clicked');
   };
+
+  // Show loading state
+  if (loading) {
+    return (
+      <div className="farmer-dashboard">
+        <div className="loading-container">
+          <div className="loading-spinner"></div>
+          <p>Loading your dashboard...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="farmer-dashboard">
@@ -33,12 +91,23 @@ const FarmerDashboard = () => {
       <div className="dashboard-header">
         <div className="header-content">
           <div className="header-info">
-            <h1>Welcome, Rajesh Kumar</h1>
+            <h1>Welcome, {getDisplayName()}</h1>
             <p className="welcome-text">Manage your agricultural produce and earnings</p>
+            {userData && userData.userType && (
+              <div className="user-type-badge">
+                {userData.userType.charAt(0).toUpperCase() + userData.userType.slice(1)}
+              </div>
+            )}
           </div>
           <div className="header-actions">
             <div className="user-profile">
-              <div className="user-avatar">RK</div>
+              <div className="user-avatar">{getUserInitials()}</div>
+              <div className="user-details">
+                <span className="user-name">{getDisplayName()}</span>
+                {userData?.email && (
+                  <span className="user-email">{userData.email}</span>
+                )}
+              </div>
             </div>
           </div>
         </div>
