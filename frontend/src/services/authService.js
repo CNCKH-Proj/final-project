@@ -1,7 +1,7 @@
 const API_BASE_URL = 'http://localhost:5000';
 
 export const authService = {
-  // Signup with all user data
+  // Signup function remains the same
   async signup(email, password, username, userType) {
     const response = await fetch(`${API_BASE_URL}/signup`, {
       method: 'POST',
@@ -18,7 +18,7 @@ export const authService = {
     return await response.json();
   },
 
-  // Login
+  // Enhanced login function
   async login(email, password) {
     const response = await fetch(`${API_BASE_URL}/login`, {
       method: 'POST',
@@ -30,17 +30,10 @@ export const authService = {
     return await response.json();
   },
 
-  // Logout
   async logout() {
     const response = await fetch(`${API_BASE_URL}/logout`, {
       method: 'POST',
     });
-    return await response.json();
-  },
-
-  // Get user data
-  async getUserData(userId) {
-    const response = await fetch(`${API_BASE_URL}/user/${userId}`);
     return await response.json();
   }
 };
