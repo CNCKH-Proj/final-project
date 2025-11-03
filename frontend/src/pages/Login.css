@@ -3,17 +3,17 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #1b1a1a;
+  background: linear-gradient(135deg, #1a472a 0%, #2d5a3c 100%);
   padding: 20px;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   width: 100%;
 }
 
 .login-card {
-  background: rgb(255, 255, 255);
+  background: #ffffff;
   padding: 50px;
   border-radius: 12px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 15px 35px rgba(26, 71, 42, 0.1);
   width: 100%;
   max-width: 450px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -21,12 +21,12 @@
 
 .login-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 20px 40px rgba(26, 71, 42, 0.15);
 }
 
 .login-title {
   text-align: center;
-  color: #333;
+  color: #1a472a;
   margin-bottom: 35px;
   font-size: 32px;
   font-weight: 600;
@@ -45,13 +45,12 @@
 
 .form-label {
   margin-bottom: 10px;
-  color: #333; /* Changed to darker black shade */
+  color: #2c3e50;
   font-weight: 500;
   font-size: 15px;
 }
 
-.form-input,
-.form-select {
+.form-input {
   padding: 14px 18px;
   border: 2px solid #e1e5e9;
   border-radius: 8px;
@@ -60,33 +59,23 @@
   background-color: #fff;
   width: 100%;
   box-sizing: border-box;
-  color: #000; /* Pure black for input text */
+  color: #2c3e50;
 }
 
-.form-input:focus,
-.form-select:focus {
+.form-input:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-  color: #000; /* Ensure black text on focus */
+  border-color: #3a7550;
+  box-shadow: 0 0 0 3px rgba(58, 117, 80, 0.1);
+  color: #2c3e50;
 }
 
 .form-input::placeholder {
-  color: #666; /* Dark gray for placeholder */
+  color: #666;
   font-weight: 400;
 }
 
-.form-select {
-  color: #000; /* Black text for select */
-}
-
-.form-select option {
-  color: #000; /* Black text for dropdown options */
-  background-color: #fff;
-}
-
 .login-button {
-  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  background: linear-gradient(135deg, #1a472a 0%, #3a7550 100%);
   color: white;
   border: none;
   padding: 16px 24px;
@@ -101,10 +90,64 @@
 
 .login-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 5px 15px rgba(58, 117, 80, 0.4);
 }
 
 .login-button:active {
+  transform: translateY(0);
+}
+
+/* Wallet Section */
+.wallet-section {
+  margin-top: 30px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 25px 0;
+  color: #2c3e50;
+  opacity: 0.7;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.divider span {
+  padding: 0 15px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.wallet-button {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.wallet-button:hover {
+  background: #1a472a;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3);
+}
+
+.wallet-button:active {
   transform: translateY(0);
 }
 
@@ -114,20 +157,20 @@
 }
 
 .footer-link {
-  color: #667eea;
+  color: #3a7550;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
 }
 
 .footer-link:hover {
-  color: #764ba2;
+  color: #1a472a;
   text-decoration: underline;
 }
 
 .footer-text {
   margin-top: 20px;
-  color: #333; /* Changed to darker black shade */
+  color: #2c3e50;
   font-size: 15px;
 }
 
@@ -147,14 +190,13 @@
     margin-bottom: 40px;
   }
   
-  .form-input,
-  .form-select {
+  .form-input {
     padding: 16px 20px;
     font-size: 17px;
-    color: #000; /* Ensure black text on larger screens */
+    color: #2c3e50;
   }
   
-  .login-button {
+  .login-button, .wallet-button {
     padding: 18px 24px;
     font-size: 18px;
   }
@@ -171,9 +213,8 @@
     font-size: 28px;
   }
   
-  .form-input,
-  .form-select {
-    color: #000; /* Ensure black text on tablets */
+  .form-input {
+    color: #2c3e50;
   }
 }
 
@@ -193,32 +234,31 @@
     margin-bottom: 25px;
   }
   
-  .form-input,
-  .form-select {
+  .form-input {
     padding: 12px 14px;
-    color: #000; /* Ensure black text on mobile */
+    color: #2c3e50;
   }
   
-  .login-button {
+  .login-button, .wallet-button {
     padding: 14px 20px;
   }
 }
 
 /* Loading state */
-.login-button:disabled {
+.login-button:disabled, .wallet-button:disabled {
   opacity: 0.7;
   cursor: not-allowed;
   transform: none;
+  background: #cccccc;
 }
 
 /* Error state */
-.form-input.error,
-.form-select.error {
-  border-color: #e74c3c;
+.form-input.error {
+  border-color: #e53e3e;
 }
 
 .error-message {
-  color: #e74c3c;
+  color: #e53e3c;
   font-size: 12px;
   margin-top: 5px;
 }

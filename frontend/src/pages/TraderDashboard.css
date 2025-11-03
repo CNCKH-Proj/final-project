@@ -6,7 +6,7 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1a472a 0%, #2d5a3c 100%);
   min-height: 100vh;
 }
 
@@ -18,10 +18,10 @@ body {
 
 /* Header */
 .dashboard-header {
-  background: white;
+  background: #ffffff;
   padding: 20px 30px;
   border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(26, 71, 42, 0.1);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -29,7 +29,7 @@ body {
 }
 
 .dashboard-header h1 {
-  color: #2d3748;
+  color: #2c3e50;
   font-size: 28px;
 }
 
@@ -40,12 +40,12 @@ body {
 }
 
 .trader-info span {
-  color: #4a5568;
+  color: #2c3e50;
   font-weight: 500;
 }
 
 .btn-profile {
-  background: #667eea;
+  background: #3a7550;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -56,7 +56,7 @@ body {
 }
 
 .btn-profile:hover {
-  background: #5568d3;
+  background: #2d5a3c;
 }
 
 /* Navigation */
@@ -64,10 +64,10 @@ body {
   display: flex;
   gap: 15px;
   margin-bottom: 25px;
-  background: white;
+  background: #ffffff;
   padding: 15px;
   border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(26, 71, 42, 0.1);
 }
 
 .nav-btn {
@@ -75,7 +75,7 @@ body {
   padding: 15px 25px;
   border: 2px solid #e2e8f0;
   background: white;
-  color: #4a5568;
+  color: #2c3e50;
   border-radius: 10px;
   font-size: 16px;
   font-weight: 600;
@@ -84,24 +84,24 @@ body {
 }
 
 .nav-btn:hover {
-  border-color: #667eea;
-  color: #667eea;
+  border-color: #3a7550;
+  color: #3a7550;
   transform: translateY(-2px);
 }
 
 .nav-btn.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1a472a 0%, #3a7550 100%);
   color: white;
   border-color: transparent;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 12px rgba(58, 117, 80, 0.4);
 }
 
 /* Main Content */
 .dashboard-content {
-  background: white;
+  background: #ffffff;
   border-radius: 15px;
   padding: 30px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(26, 71, 42, 0.1);
   min-height: 500px;
 }
 
@@ -115,14 +115,15 @@ body {
 }
 
 .section-header h2 {
-  color: #2d3748;
+  color: #2c3e50;
   font-size: 24px;
   margin-bottom: 5px;
 }
 
 .section-header p {
-  color: #718096;
+  color: #2c3e50;
   font-size: 14px;
+  opacity: 0.8;
 }
 
 .btn-create {
@@ -147,8 +148,8 @@ body {
 }
 
 .card:hover {
-  border-color: #667eea;
-  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.2);
+  border-color: #3a7550;
+  box-shadow: 0 8px 16px rgba(58, 117, 80, 0.2);
   transform: translateY(-5px);
 }
 
@@ -158,11 +159,11 @@ body {
   align-items: center;
   margin-bottom: 15px;
   padding-bottom: 15px;
-  border-bottom: 2px solid #f7fafc;
+  border-bottom: 2px solid #f8f9fa;
 }
 
 .card-header h3 {
-  color: #2d3748;
+  color: #2c3e50;
   font-size: 20px;
 }
 
@@ -174,17 +175,17 @@ body {
 }
 
 .quality-badge {
-  background: #48bb78;
+  background: #3a7550;
   color: white;
 }
 
 .status-badge.active {
-  background: #4299e1;
+  background: #2d5a3c;
   color: white;
 }
 
 .share-badge {
-  background: #ed8936;
+  background: #1a472a;
   color: white;
 }
 
@@ -193,17 +194,18 @@ body {
 }
 
 .card-body p {
-  color: #4a5568;
+  color: #2c3e50;
   margin-bottom: 8px;
   font-size: 14px;
+  opacity: 0.9;
 }
 
 .card-body strong {
-  color: #2d3748;
+  color: #2c3e50;
 }
 
 .time-left, .quotations, .insurance-info {
-  color: #667eea !important;
+  color: #3a7550 !important;
   font-weight: 600;
   margin-top: 12px;
 }
@@ -228,18 +230,18 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1a472a 0%, #3a7550 100%);
   color: white;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 12px rgba(58, 117, 80, 0.4);
 }
 
 .btn-secondary {
   background: #e2e8f0;
-  color: #4a5568;
+  color: #2c3e50;
 }
 
 .btn-secondary:hover {
@@ -260,11 +262,12 @@ body {
   border-radius: 8px;
   font-size: 14px;
   min-width: 0;
+  color: #ffffff;
 }
 
 .bid-input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #3a7550;
 }
 
 /* My Bids Section */
@@ -275,7 +278,7 @@ body {
 }
 
 .my-bids-section h3 {
-  color: #2d3748;
+  color: #2c3e50;
   margin-bottom: 20px;
   font-size: 20px;
 }
@@ -291,14 +294,14 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 15px 20px;
-  background: #f7fafc;
+  background: #f8f9fa;
   border-radius: 10px;
-  border-left: 4px solid #667eea;
+  border-left: 4px solid #3a7550;
 }
 
 .bid-amount {
   font-weight: 700;
-  color: #2d3748;
+  color: #2c3e50;
   font-size: 16px;
 }
 
