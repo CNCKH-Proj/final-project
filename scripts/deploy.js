@@ -17,7 +17,7 @@ async function main() {
   // Deploy the contract
   console.log("📦 Deploying DigiMandi contract...");
   const DigiMandi = await ethers.getContractFactory("DigiMandi");
-  const digiMandi = await DigiMandi.deploy();
+  const digiMandi = await DigiMandi.deploy({gasLimit:6000000});
 
   await digiMandi.waitForDeployment();
   const address = await digiMandi.getAddress();

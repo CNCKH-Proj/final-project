@@ -15,6 +15,17 @@ const FarmerDashboard = () => {
 
   // Fetch user data from localStorage and database
   useEffect(() => {
+    const listingIDs = async function getActiveFarmerListings() {
+    try {
+        // The call uses the connected user's wallet as msg.sender
+        const listingIDs = await contract.getActiveListingsByFarmer();
+        
+        console.log("Farmer's active listing IDs:", listingIDs); 
+        return listingIDs;
+    } catch (error) {
+        console.error("Error fetching listings:", error);
+    }
+    }
     const fetchUserData = async () => {
       try {
         // Get user data from localStorage (set during login/signup)
@@ -26,10 +37,9 @@ const FarmerDashboard = () => {
           // If you want to fetch fresh data from the database, you can call your backend API here
           // For now, we'll use the stored data and simulate some stats
           setFarmerStats({
-            totalListings: 12,
+            totalListings: listingIDs.length,
             activeContracts: 5,
             cropShares: 3,
-            totalEarnings: '₹2,45,000'
           });
         } else {
           // If no user data found, redirect to login
@@ -145,15 +155,9 @@ const FarmerDashboard = () => {
           </div>
         </div>
 
-        <div className="stat-item">
-          <div className="stat-icon">
-            <span>💰</span>
-          </div>
-          <div className="stat-details">
-            <h3>{farmerStats.totalEarnings}</h3>
-            <p>Total Earnings</p>
-          </div>
-        </div>
+
+
+
       </div>
 
       {/* Quick Actions */}
