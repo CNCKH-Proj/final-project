@@ -27,7 +27,9 @@ async function main() {
     console.log("  Trader2:", trader2.address);
 
     // Get contract instance
-    const contractAddress = "0x9F4b1bD0be87ef69324c10b822ad6d6E89020d5D";
+    const contractAddress =
+      process.env.CONTRACT_ADDRESS ||
+      "0x9F4b1bD0be87ef69324c10b822ad6d6E89020d5D";
     const DigiMandi = await ethers.getContractFactory("DigiMandi");
     const contract = await DigiMandi.attach(contractAddress);
 

@@ -24,6 +24,19 @@ module.exports = {
       gas: 2100000,
       gasPrice: 30000000000,
     },
+
+    localhost: {
+      url: process.env.LOCALHOST,
+      accounts: [
+        process.env.PRIVATE_KEY_OWNER,
+        process.env.PRIVATE_KEY_FARMER,
+        process.env.PRIVATE_KEY_TRADER,
+        process.env.PRIVATE_KEY_TRADER2,
+      ],
+      chainId: 31337,
+      gas: 2100000,
+      gasPrice: 30000000000,
+    },
   },
   paths: {
     artifacts: "./frontend/src/artifacts",
