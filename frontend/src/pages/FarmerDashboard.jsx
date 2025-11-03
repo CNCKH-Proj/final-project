@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import './FarmerDashboard.css';
 
 const FarmerDashboard = () => {
-  const [showModal, setShowModal] = useState(false);
-  const [modalType, setModalType] = useState('');
+  const navigate = useNavigate();
 
   // Sample data
   const farmerStats = {
@@ -13,32 +13,18 @@ const FarmerDashboard = () => {
     totalEarnings: '₹2,45,000'
   };
 
-  const openActionModal = (type) => {
-    setModalType(type);
-    setShowModal(true);
+  const handleSellCrops = () => {
+    navigate('/farmer/produce');
   };
 
-  const closeModal = () => {
-    setShowModal(false);
-    setModalType('');
+  const handleContractFarming = () => {
+    // You can add navigation for other actions later
+    console.log('Contract farming clicked');
   };
 
-  const getModalTitle = () => {
-    const titles = {
-      bidding: 'List Crop for Bidding',
-      contract: 'Create Farming Contract', 
-      shares: 'List Crop Shares'
-    };
-    return titles[modalType] || 'Action';
-  };
-
-  const getActionDescription = () => {
-    const descriptions = {
-      bidding: 'List your produce for competitive bidding to get the best market price.',
-      contract: 'Enter into pre-harvest contracts with guaranteed buyers and pricing.',
-      shares: 'Sell shares of your future harvest to get upfront capital investment.'
-    };
-    return descriptions[modalType] || '';
+  const handleCropShares = () => {
+    // You can add navigation for other actions later
+    console.log('Crop shares clicked');
   };
 
   return (
@@ -107,7 +93,7 @@ const FarmerDashboard = () => {
         <div className="action-buttons">
           <button 
             className="action-btn primary"
-            onClick={() => openActionModal('bidding')}
+            onClick={handleSellCrops}
           >
             <span className="btn-icon">⚡</span>
             <span className="btn-text">
@@ -118,7 +104,7 @@ const FarmerDashboard = () => {
 
           <button 
             className="action-btn secondary"
-            onClick={() => openActionModal('contract')}
+            onClick={handleContractFarming}
           >
             <span className="btn-icon">📄</span>
             <span className="btn-text">
@@ -129,7 +115,7 @@ const FarmerDashboard = () => {
 
           <button 
             className="action-btn secondary"
-            onClick={() => openActionModal('shares')}
+            onClick={handleCropShares}
           >
             <span className="btn-icon">🌱</span>
             <span className="btn-text">
@@ -166,30 +152,6 @@ const FarmerDashboard = () => {
           <p>Integrated transportation and storage solutions for your produce</p>
         </div>
       </div>
-
-      {/* Modal */}
-      {showModal && (
-        <div className="modal-overlay" onClick={closeModal}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={closeModal}>×</button>
-            <div className="modal-header">
-              <h2>{getModalTitle()}</h2>
-              <p className="modal-description">{getActionDescription()}</p>
-            </div>
-            <div className="modal-body">
-              <p>This feature will be implemented in the next phase.</p>
-              <div className="modal-actions">
-                <button className="btn-cancel" onClick={closeModal}>
-                  Close
-                </button>
-                <button className="btn-confirm">
-                  Continue
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
