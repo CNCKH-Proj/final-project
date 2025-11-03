@@ -1,0 +1,235 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 100%;
+}
+
+.login-card {
+  background: white;
+  padding: 50px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 450px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.login-title {
+  text-align: center;
+  color: #333;
+  margin-bottom: 35px;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  margin-bottom: 10px;
+  color: #333; /* Changed to darker black shade */
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.form-input,
+.form-select {
+  padding: 14px 18px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  width: 100%;
+  box-sizing: border-box;
+  color: #000; /* Pure black for input text */
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  color: #000; /* Ensure black text on focus */
+}
+
+.form-input::placeholder {
+  color: #666; /* Dark gray for placeholder */
+  font-weight: 400;
+}
+
+.form-select {
+  color: #000; /* Black text for select */
+}
+
+.form-select option {
+  color: #000; /* Black text for dropdown options */
+  background-color: #fff;
+}
+
+.login-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+.login-footer {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.footer-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+.footer-text {
+  margin-top: 20px;
+  color: #333; /* Changed to darker black shade */
+  font-size: 15px;
+}
+
+/* Large screens (PC) */
+@media (min-width: 1200px) {
+  .login-container {
+    padding: 40px;
+  }
+  
+  .login-card {
+    padding: 60px;
+    max-width: 500px;
+  }
+  
+  .login-title {
+    font-size: 36px;
+    margin-bottom: 40px;
+  }
+  
+  .form-input,
+  .form-select {
+    padding: 16px 20px;
+    font-size: 17px;
+    color: #000; /* Ensure black text on larger screens */
+  }
+  
+  .login-button {
+    padding: 18px 24px;
+    font-size: 18px;
+  }
+}
+
+/* Medium screens (tablets) */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 40px 30px;
+    max-width: 400px;
+  }
+  
+  .login-title {
+    font-size: 28px;
+  }
+  
+  .form-input,
+  .form-select {
+    color: #000; /* Ensure black text on tablets */
+  }
+}
+
+/* Small screens (mobile) */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 15px;
+  }
+  
+  .login-card {
+    padding: 30px 20px;
+    max-width: 100%;
+  }
+  
+  .login-title {
+    font-size: 24px;
+    margin-bottom: 25px;
+  }
+  
+  .form-input,
+  .form-select {
+    padding: 12px 14px;
+    color: #000; /* Ensure black text on mobile */
+  }
+  
+  .login-button {
+    padding: 14px 20px;
+  }
+}
+
+/* Loading state */
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Error state */
+.form-input.error,
+.form-select.error {
+  border-color: #e74c3c;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Ensure full width on all screen sizes */
+html, body, #root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
