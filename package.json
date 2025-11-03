@@ -1,0 +1,26 @@
+{
+  "name": "final-project",
+  "version": "1.0.0",
+  "scripts": {
+    "dev:node": "npx hardhat node",
+    "dev:compile": "npx hardhat compile",
+    "dev:deploy": "npx hardhat run scripts/deploy.js --network localhost",
+    "deploy:tenderly": "npx hardhat run scripts/deploy-tenderly.js --network tenderly",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev": "concurrently \"npm run dev:node\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "test:roles": "npx hardhat run scripts/test-with-roles.js --network tenderly",
+    "test:owner": "npx hardhat run scripts/test-owner.js --network tenderly",
+    "test:farmer": "npx hardhat run scripts/test-farmer.js --network tenderly",
+    "test:traders": "npx hardhat run scripts/test-traders.js --network tenderly",
+    "status": "npx hardhat run scripts/check-status.js --network tenderly"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@tenderly/hardhat-tenderly": "^2.5.2",
+    "hardhat": "^2.19.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  }
+}
