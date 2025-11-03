@@ -284,4 +284,98 @@ function setMSP(string memory _cropType, uint256 _price) external onlyOwner {
         
         return (shareIds, amounts);
     }
+    /**
+ * @notice Returns the IDs of all active ProduceListings created by the caller.
+ * @dev Iterates through all listings and filters by status and farmer address.
+ * @return activeFarmerListings Array of uint256 listing IDs.
+ */
+function getActiveListingsByFarmer() external view returns (uint256[] memory activeFarmerListings) {
+    uint256 count = 0;
+    address caller = msg.sender;
+    
+    // First pass: Count how many active listings belong to the caller
+    for (uint256 i = 1; i <= listingCounter; i++) {
+        // Check for Active status AND farmer matching the caller
+        if (listings[i].status == ListingStatus.Active && listings[i].farmer == caller) {
+            count++;
+        }
+    }
+    
+    activeFarmerListings = new uint256[](count);
+    uint256 currentIndex = 0;
+    
+    // Second pass: Populate the array with the found listing IDs
+    for (uint256 i = 1; i <= listingCounter; i++) {
+        if (listings[i].status == ListingStatus.Active && listings[i].farmer == caller) {
+            activeFarmerListings[currentIndex] = i;
+            currentIndex++;
+        }
+    }
+    
+    return activeFarmerListings;
+}
+/**
+ * @notice Returns the IDs of all active ProduceListings of type 'Contract' created by the caller.
+ * @dev Filters by status, farmer address, and ListingType.Contract.
+ * @return activeContractListings Array of uint256 listing IDs.
+ */
+function getActiveContractListingsByFarmer() external view returns (uint256[] memory activeContractListings) {
+    uint256 count = 0;
+    address caller = msg.sender;
+    
+    // First pass: Count how many active Contract listings belong to the caller
+    for (uint256 i = 1; i <= listingCounter; i++) {
+        // Check for Active status AND farmer matching the caller AND ListingType.Contract
+        if (listings[i].status == ListingStatus.Active 
+            && listings[i].farmer == caller 
+            && listings[i].listingType == ListingType.Contract) {
+            count++;
+        }
+    }
+    
+    activeContractListings = new uint256[](count);
+    uint256 currentIndex = 0;
+    
+    // Second pass: Populate the array
+    for (uint256 i = 1; i <= listingCounter; i++) {
+        if (listings[i].status == ListingStatus.Active 
+            && listings[i].farmer == caller 
+            && listings[i].listingType == ListingType.Contract) {
+            activeContractListings[currentIndex] = i;
+            currentIndex++;
+        }
+    }
+    
+    return activeContractListings;
+}
+/**
+ * @notice Returns the IDs of all active CropShare campaigns created by the caller.
+ * @dev Iterates through all shares and filters by farmer address and active status.
+ * @return activeFarmerShares Array of uint256 share IDs.
+ */
+function getActiveCropSharesByFarmer() external view returns (uint256[] memory activeFarmerShares) {
+    uint256 count = 0;
+    address caller = msg.sender;
+    
+    // First pass: Count how many active shares belong to the caller
+    for (uint256 i = 1; i <= shareCounter; i++) {
+        // Check if the share is Active AND the farmer matches the caller
+        if (cropShares[i].isActive && cropShares[i].farmer == caller) {
+            count++;
+        }
+    }
+    
+    activeFarmerShares = new uint256[](count);
+    uint256 currentIndex = 0;
+    
+    // Second pass: Populate the array with the found share IDs
+    for (uint256 i = 1; i <= shareCounter; i++) {
+        if (cropShares[i].isActive && cropShares[i].farmer == caller) {
+            activeFarmerShares[currentIndex] = i;
+            currentIndex++;
+        }
+    }
+    
+    return activeFarmerShares;
+}
 }
