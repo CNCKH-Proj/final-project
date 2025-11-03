@@ -75,7 +75,7 @@ const Login = () => {
     // The user MUST interact with this prompt.
     await window.ethereum.request({
       method: "wallet_switchEthereumChain",
-      params: [{ chainId: 31337 }],
+      params: [{ chainId: '0x7a69' }],
     });
     // A Web3Provider wraps a standard Web3 provider, which is
     // what MetaMask injects as window.ethereum into each page
