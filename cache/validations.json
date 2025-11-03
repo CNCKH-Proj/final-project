@@ -1,0 +1,340 @@
+{
+  "version": "3.4",
+  "log": [
+    {
+      "contracts/DigiMandi.sol:DigiMandi": {
+        "src": "contracts/DigiMandi.sol:4",
+        "version": {
+          "withMetadata": "56f354206bd3a30f0469212b676d3042cc1de6041928d7cfbbdbf76a04283d41",
+          "withoutMetadata": "fcf8f598b1442efef94befdea69f5eae8fc6233c0a1243c75225c48d287ecf23",
+          "linkedWithoutMetadata": "fcf8f598b1442efef94befdea69f5eae8fc6233c0a1243c75225c48d287ecf23"
+        },
+        "inherit": [],
+        "libraries": [],
+        "methods": [
+          "()",
+          "setMSP(string,uint256)",
+          "listProduce(string,uint256,uint256,uint256,uint256,uint8,bool,string)",
+          "placeBid(uint256)",
+          "finalizeBidding(uint256)",
+          "createCropShare(string,uint256,uint256,uint256)",
+          "buyCropShares(uint256,uint256)",
+          "addQualityCertificate(uint256,string)",
+          "getActiveListings()",
+          "getShareOwners(uint256)",
+          "getUserShares(address)"
+        ],
+        "linkReferences": [],
+        "errors": [
+          {
+            "kind": "constructor",
+            "contract": "DigiMandi",
+            "src": "contracts/DigiMandi.sol:10"
+          }
+        ],
+        "layout": {
+          "storage": [
+            {
+              "label": "owner",
+              "offset": 0,
+              "slot": "0",
+              "type": "t_address",
+              "contract": "DigiMandi",
+              "src": "contracts/DigiMandi.sol:28"
+            },
+            {
+              "label": "listingCounter",
+              "offset": 0,
+              "slot": "1",
+              "type": "t_uint256",
+              "contract": "DigiMandi",
+              "src": "contracts/DigiMandi.sol:29"
+            },
+            {
+              "label": "shareCounter",
+              "offset": 0,
+              "slot": "2",
+              "type": "t_uint256",
+              "contract": "DigiMandi",
+              "src": "contracts/DigiMandi.sol:30"
+            },
+            {
+              "label": "listings",
+              "offset": 0,
+              "slot": "3",
+              "type": "t_mapping(t_uint256,t_struct(ProduceListing)121_storage)",
+              "contract": "DigiMandi",
+              "src": "contracts/DigiMandi.sol:68"
+            },
+            {
+              "label": "cropShares",
+              "offset": 0,
+              "slot": "4",
+              "type": "t_mapping(t_uint256,t_struct(CropShare)138_storage)",
+              "contract": "DigiMandi",
+              "src": "contracts/DigiMandi.sol:69"
+            },
+            {
+              "label": "shareBalances",
+              "offset": 0,
+              "slot": "5",
+              "type": "t_mapping(t_uint256,t_mapping(t_address,t_uint256))",
+              "contract": "DigiMandi",
+              "src": "contracts/DigiMandi.sol:70"
+            },
+            {
+              "label": "mspPrices",
+              "offset": 0,
+              "slot": "6",
+              "type": "t_mapping(t_string_memory_ptr,t_uint256)",
+              "contract": "DigiMandi",
+              "src": "contracts/DigiMandi.sol:71"
+            },
+            {
+              "label": "shareOwners",
+              "offset": 0,
+              "slot": "7",
+              "type": "t_mapping(t_uint256,t_array(t_struct(ShareOwnership)143_storage)dyn_storage)",
+              "contract": "DigiMandi",
+              "src": "contracts/DigiMandi.sol:72"
+            }
+          ],
+          "types": {
+            "t_address": {
+              "label": "address",
+              "numberOfBytes": "20"
+            },
+            "t_array(t_struct(ShareOwnership)143_storage)dyn_storage": {
+              "label": "struct DigiMandi.ShareOwnership[]",
+              "numberOfBytes": "32"
+            },
+            "t_bool": {
+              "label": "bool",
+              "numberOfBytes": "1"
+            },
+            "t_enum(ListingStatus)86": {
+              "label": "enum DigiMandi.ListingStatus",
+              "members": [
+                "Active",
+                "Sold",
+                "Cancelled"
+              ],
+              "numberOfBytes": "1"
+            },
+            "t_enum(ListingType)90": {
+              "label": "enum DigiMandi.ListingType",
+              "members": [
+                "Bidding",
+                "Contract",
+                "CropShare"
+              ],
+              "numberOfBytes": "1"
+            },
+            "t_mapping(t_address,t_uint256)": {
+              "label": "mapping(address => uint256)",
+              "numberOfBytes": "32"
+            },
+            "t_mapping(t_string_memory_ptr,t_uint256)": {
+              "label": "mapping(string => uint256)",
+              "numberOfBytes": "32"
+            },
+            "t_mapping(t_uint256,t_array(t_struct(ShareOwnership)143_storage)dyn_storage)": {
+              "label": "mapping(uint256 => struct DigiMandi.ShareOwnership[])",
+              "numberOfBytes": "32"
+            },
+            "t_mapping(t_uint256,t_mapping(t_address,t_uint256))": {
+              "label": "mapping(uint256 => mapping(address => uint256))",
+              "numberOfBytes": "32"
+            },
+            "t_mapping(t_uint256,t_struct(CropShare)138_storage)": {
+              "label": "mapping(uint256 => struct DigiMandi.CropShare)",
+              "numberOfBytes": "32"
+            },
+            "t_mapping(t_uint256,t_struct(ProduceListing)121_storage)": {
+              "label": "mapping(uint256 => struct DigiMandi.ProduceListing)",
+              "numberOfBytes": "32"
+            },
+            "t_string_memory_ptr": {
+              "label": "string",
+              "numberOfBytes": "32"
+            },
+            "t_string_storage": {
+              "label": "string",
+              "numberOfBytes": "32"
+            },
+            "t_struct(CropShare)138_storage": {
+              "label": "struct DigiMandi.CropShare",
+              "members": [
+                {
+                  "label": "shareId",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "0"
+                },
+                {
+                  "label": "farmer",
+                  "type": "t_address",
+                  "offset": 0,
+                  "slot": "1"
+                },
+                {
+                  "label": "cropType",
+                  "type": "t_string_storage",
+                  "offset": 0,
+                  "slot": "2"
+                },
+                {
+                  "label": "totalShares",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "3"
+                },
+                {
+                  "label": "sharesSold",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "4"
+                },
+                {
+                  "label": "pricePerShare",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "5"
+                },
+                {
+                  "label": "harvestDate",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "6"
+                },
+                {
+                  "label": "isActive",
+                  "type": "t_bool",
+                  "offset": 0,
+                  "slot": "7"
+                }
+              ],
+              "numberOfBytes": "256"
+            },
+            "t_struct(ProduceListing)121_storage": {
+              "label": "struct DigiMandi.ProduceListing",
+              "members": [
+                {
+                  "label": "id",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "0"
+                },
+                {
+                  "label": "farmer",
+                  "type": "t_address",
+                  "offset": 0,
+                  "slot": "1"
+                },
+                {
+                  "label": "cropType",
+                  "type": "t_string_storage",
+                  "offset": 0,
+                  "slot": "2"
+                },
+                {
+                  "label": "quantity",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "3"
+                },
+                {
+                  "label": "qualityScore",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "4"
+                },
+                {
+                  "label": "basePrice",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "5"
+                },
+                {
+                  "label": "minBid",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "6"
+                },
+                {
+                  "label": "deadline",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "7"
+                },
+                {
+                  "label": "status",
+                  "type": "t_enum(ListingStatus)86",
+                  "offset": 0,
+                  "slot": "8"
+                },
+                {
+                  "label": "listingType",
+                  "type": "t_enum(ListingType)90",
+                  "offset": 1,
+                  "slot": "8"
+                },
+                {
+                  "label": "highestBidder",
+                  "type": "t_address",
+                  "offset": 2,
+                  "slot": "8"
+                },
+                {
+                  "label": "highestBid",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "9"
+                },
+                {
+                  "label": "mspFallback",
+                  "type": "t_bool",
+                  "offset": 0,
+                  "slot": "10"
+                },
+                {
+                  "label": "ipfsHash",
+                  "type": "t_string_storage",
+                  "offset": 0,
+                  "slot": "11"
+                }
+              ],
+              "numberOfBytes": "384"
+            },
+            "t_struct(ShareOwnership)143_storage": {
+              "label": "struct DigiMandi.ShareOwnership",
+              "members": [
+                {
+                  "label": "shareholder",
+                  "type": "t_address",
+                  "offset": 0,
+                  "slot": "0"
+                },
+                {
+                  "label": "shares",
+                  "type": "t_uint256",
+                  "offset": 0,
+                  "slot": "1"
+                }
+              ],
+              "numberOfBytes": "64"
+            },
+            "t_uint256": {
+              "label": "uint256",
+              "numberOfBytes": "32"
+            }
+          },
+          "layoutVersion": "1.2",
+          "flat": true,
+          "namespaces": {}
+        },
+        "solcVersion": "0.8.19"
+      }
+    }
+  ]
+}

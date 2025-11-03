@@ -1,0 +1,8 @@
+{
+  "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "network": "tenderly-virtual-mainnet",
+  "rpcUrl": "https://virtual.mainnet.eu.rpc.tenderly.co/d4e05785-0d42-44d1-a12e-a46615338bf9",
+  "chainId": 1,
+  "timestamp": "2025-11-03T16:27:31.249Z"
+}
