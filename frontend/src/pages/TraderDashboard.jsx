@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import "./TraderDashboard.css";
 import { contract } from '../smart-contracts/SmartContract';
+import { ethers } from 'ethers';
 
 const TraderDashboard = () => {
   const [activeTab, setActiveTab] = useState('bidding');
@@ -10,43 +11,100 @@ const TraderDashboard = () => {
   const [bidAmount, setBidAmount] = useState('');
   const [myBids, setMyBids] = useState([]);
 
-  // Fetch active listings from blockchain
+  // Fetch active listings from blockchain with full details
   useEffect(() => {
-    const fetchActiveListings = async () => {
+    const fetchActiveListingsWithDetails = async () => {
       try {
         setLoading(true);
-        const listings = await contract.getActiveListings();
-        console.log("Active listings from blockchain:", listings);
         
-        // Transform blockchain data to match our UI format
-        const transformedListings = listings.map((listing, index) => ({
-          id: listing.listingId || index,
-          crop: listing.cropType || 'Unknown Crop',
-          quantity: `${listing.quantity || '0'} kg`,
-          basePrice: `${listing.minBidETH || '0'} ETH`,
-          quality: `Grade ${listing.qualityScore || 'N/A'}`,
-          endTime: `${listing.durationHours || '0'} hours`,
-          // Include raw blockchain data for bidding
+        // 1. Get all active listing IDs
+        const listingIDs = await contract.getActiveListings();
+        console.log(`Found ${listingIDs.length} active listing IDs:`, listingIDs);
+
+        const detailedListings = [];
+        
+        // 2. Loop through each ID and fetch the full struct details
+        for (const id of listingIDs) {
+          try {
+            // Call the auto-generated 'listings' getter function
+            const rawDetails = await contract.listings(id);
+            console.log(`Raw details for ID ${id}:`, rawDetails);
+
+            // Let's debug the actual structure first
+            console.log(`Number of fields returned: ${rawDetails.length}`);
+            
+            // Log each field to see what we're getting
+            for (let i = 0; i < rawDetails.length; i++) {
+              console.log(`Field ${i}:`, rawDetails[i]);
+            }
+
+            // Based on common struct patterns, try this order:
+            // Most likely order: id, farmer, cropType, quantity, qualityScore, minBid, duration, etc.
+            const listingObject = {
+              id: rawDetails[0]?.toString() || id.toString(),
+              farmer: rawDetails[1] || 'Unknown',
+              cropType: rawDetails[2] || 'Unknown Crop',
+              quantity: rawDetails[3]?.toString() || '0',
+              qualityScore: rawDetails[4]?.toString() || '0',
+              minBid: rawDetails[5] ? ethers.formatEther(rawDetails[5]) : '0',
+              duration: rawDetails[6]?.toString() || '0', // This should be duration
+              listingType: rawDetails[7]?.toString() || '0',
+              mspFallback: rawDetails[8] || false,
+              ipfsHash: rawDetails[9] || '',
+              status: rawDetails[10]?.toString() || '0',
+              highestBid: rawDetails[11] ? ethers.formatEther(rawDetails[11]) : '0',
+              highestBidder: rawDetails[12] || '0x0'
+            };
+            
+            console.log(`Processed listing ${id}:`, listingObject);
+            detailedListings.push(listingObject);
+          } catch (error) {
+            console.error(`Error fetching details for listing ID ${id}:`, error);
+          }
+        }
+
+        console.log("All detailed listings:", detailedListings);
+
+        // Transform to UI format
+        const transformedListings = detailedListings.map(listing => ({
+          id: listing.id,
+          crop: listing.cropType,
+          quantity: `${listing.quantity} kg`,
+          basePrice: `${listing.minBid} ETH`,
+          quality: `Score ${listing.qualityScore}`,
+          location: 'Blockchain',
+          endTime: `${listing.duration} hours`,
+          deadline: `${listing.duration} hours`,
+          mspFallback: listing.mspFallback,
           rawData: listing
         }));
 
-        console.log(listings);
+        console.log("Transformed listings for UI:", transformedListings);
         
         setAvailableCrops(transformedListings);
       } catch (error) {
         console.error('Error fetching active listings:', error);
         // Fallback to sample data if blockchain call fails
         setAvailableCrops([
-          { id: 1, crop: 'Rice', quantity: '500 kg', basePrice: '₹15,000', quality: 'Grade A', location: 'Punjab', endTime: '2 hours' },
-          { id: 2, crop: 'Wheat', quantity: '1000 kg', basePrice: '₹22,000', quality: 'Grade A', location: 'Haryana', endTime: '5 hours' },
-          { id: 3, crop: 'Cotton', quantity: '300 kg', basePrice: '₹18,000', quality: 'Grade B', location: 'Gujarat', endTime: '1 hour' }
+          { 
+            id: '1', 
+            crop: 'Rice', 
+            quantity: '500 kg', 
+            basePrice: '0.015 ETH', 
+            quality: 'Score 8', 
+            location: 'Punjab', 
+            endTime: '72 hours', 
+            deadline: '72 hours',
+            mspFallback: true,
+            rawData: { id: '1', minBid: '0.015' }
+          }
         ]);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchActiveListings();
+    fetchActiveListingsWithDetails();
   }, []);
 
   const contractRequests = [
@@ -64,14 +122,14 @@ const TraderDashboard = () => {
     if (bidAmount) {
       try {
         // Here you would call your smart contract to place a bid
-        // Example: await contract.placeBid(crop.rawData.listingId, bidAmount);
+        // Example: await contract.placeBid(crop.rawData.id, { value: ethers.parseEther(bidAmount) });
         
         // For now, we'll simulate the bid
         setMyBids([...myBids, { 
           cropId: crop.id, 
           amount: bidAmount, 
           crop: crop.crop,
-          listingId: crop.rawData?.listingId 
+          listingId: crop.rawData?.id 
         }]);
         alert(`Bid of ${bidAmount} ETH placed for ${crop.crop}`);
         setBidAmount('');
@@ -161,10 +219,11 @@ const TraderDashboard = () => {
                       <p><strong>Quantity:</strong> {crop.quantity}</p>
                       <p><strong>Base Price:</strong> {crop.basePrice}</p>
                       <p><strong>Location:</strong> {crop.location}</p>
-                      <p className="time-left">⏱️ Ends in: {crop.deadline}</p>
-                      {crop.rawData?.mspFallback && (
+                      <p className="time-left">⏱️ Ends in: {Math.floor(parseInt(crop.rawData[7]?.toString())) || '72'} hours</p>
+                      {crop.mspFallback && (
                         <p className="msp-badge">🛡️ MSP Protected</p>
                       )}
+                      <p><small>Listing ID: {crop.id}</small></p>
                     </div>
                     <div className="card-footer">
                       {selectedCrop === crop.id ? (
@@ -176,7 +235,7 @@ const TraderDashboard = () => {
                             onChange={(e) => setBidAmount(e.target.value)}
                             className="bid-input"
                             step="0.001"
-                            min="0.001"
+                            min={crop.rawData?.minBid || '0.001'}
                           />
                           <button 
                             onClick={() => handlePlaceBid(crop)}
