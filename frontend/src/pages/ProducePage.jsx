@@ -1,19 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import './ProducePage.css';
 import fetchFarmerActiveListingsWithDetails from "../smart-contracts/getLsitingbyid"
+import { contract_write } from '../smart-contracts/SmartContract';
+
 
 // CreateListingForm Component
-
-
 const CreateListingForm = ({ onCreateListing }) => {
   const [listingForm, setListingForm] = useState({
-    produceType: '',
+    cropType: '',
     quantity: '',
-    unit: 'kg',
-    price: '',
-    qualityGrade: 'A',
-    location: '',
-    harvestDate: ''
+    qualityScore: 8,
+    minBidETH: '',
+    durationHours: 72,
+    listingTypeIndex: 0,
+    mspFallback: true,
+    ipfshash: "" 
+    // Always true, removed from form
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -32,23 +34,49 @@ const CreateListingForm = ({ onCreateListing }) => {
 
     try {
       // Simulate API/blockchain call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      listingForm.minBidETH = listingForm.minBidETH * (10**18);
+      const args = Object.values(listingForm);
+      const txResponse = await contract_write.listProduce(...args);
+
+      console.log(`Transaction Hash: ${txResponse.hash}`);
+      console.log("Waiting for transaction to be mined...");
+
+      // --- 5. Wait for Confirmation (Phase 2) ---
       
-      const newListingId = onCreateListing(listingForm);
+      // .wait() returns the Transaction Receipt when the transaction is confirmed
+      const txReceipt = await txResponse.wait(); 
+
+      if (txReceipt.status === 1) {
+          console.log("✅ Transaction confirmed successfully!");
+          console.log(`Mined in block: ${txReceipt.blockNumber}`);
+          // You can now process events from txReceipt.logs if needed
+          const newListingId = onCreateListing(listingForm);
       
       // Reset form
-      setListingForm({
-        produceType: '',
-        quantity: '',
-        unit: 'kg',
-        price: '',
-        qualityGrade: 'A',
-        location: '',
-        harvestDate: ''
-      });
+          setListingForm({
+            cropType: '',
+            quantity: '',
+            qualityScore: 8,
+            minBidETH: '',
+            durationHours: 72,
+            listingTypeIndex: 0,
+            mspFallback: true,
+            ipfshash: ""
+          });
+          alert(`Produce listed successfully! Listing ID: ${newListingId}`);
+          return true;
 
-      alert(`Produce listed successfully! Listing ID: ${newListingId}`);
+      } else {
+          // This case usually means the transaction failed during execution (reverted)
+          console.error("❌ Transaction failed on-chain (reverted).");
+          return false;
+      }
+      
+      
+
+      
     } catch (error) {
+      console.log(error)
       alert('Error creating listing. Please try again.');
     } finally {
       setIsSubmitting(false);
@@ -61,113 +89,92 @@ const CreateListingForm = ({ onCreateListing }) => {
       <form onSubmit={handleSubmit} className="listing-form">
         <div className="form-row">
           <div className="form-group">
-            <label htmlFor="produceType">Produce Type *</label>
-            <select
-              id="produceType"
-              name="produceType"
-              value={listingForm.produceType}
+            <label htmlFor="cropType">Crop Type *</label>
+            <input
+              type="text"
+              id="cropType"
+              name="cropType"
+              value={listingForm.cropType}
               onChange={handleInputChange}
+              placeholder="Enter crop type (e.g., Organic Apples)"
               required
               disabled={isSubmitting}
-            >
-              <option value="">Select Produce</option>
-              <option value="Wheat">Wheat</option>
-              <option value="Rice">Rice</option>
-              <option value="Cotton">Cotton</option>
-              <option value="Sugarcane">Sugarcane</option>
-              <option value="Corn">Corn</option>
-              <option value="Pulses">Pulses</option>
-            </select>
+            />
           </div>
 
           <div className="form-group">
-            <label htmlFor="quantity">Quantity *</label>
-            <div className="quantity-input">
-              <input
-                type="number"
-                id="quantity"
-                name="quantity"
-                value={listingForm.quantity}
-                onChange={handleInputChange}
-                placeholder="Enter quantity"
-                min="1"
-                required
-                disabled={isSubmitting}
-              />
-              <select
-                name="unit"
-                value={listingForm.unit}
-                onChange={handleInputChange}
-                disabled={isSubmitting}
-              >
-                <option value="kg">kg</option>
-                <option value="quintal">Quintal</option>
-                <option value="ton">Ton</option>
-              </select>
-            </div>
+            <label htmlFor="quantity">Quantity (kg) *</label>
+            <input
+              type="number"
+              id="quantity"
+              name="quantity"
+              value={listingForm.quantity}
+              onChange={handleInputChange}
+              placeholder="Enter quantity in kg"
+              min="1"
+              required
+              disabled={isSubmitting}
+            />
           </div>
         </div>
 
         <div className="form-row">
           <div className="form-group">
-            <label htmlFor="price">Price per kg (₹) *</label>
+            <label htmlFor="qualityScore">Quality Score (1-10)</label>
             <input
               type="number"
-              id="price"
-              name="price"
-              value={listingForm.price}
+              id="qualityScore"
+              name="qualityScore"
+              value={listingForm.qualityScore}
               onChange={handleInputChange}
-              placeholder="Enter price per kg"
+              min="1"
+              max="10"
+              required
+              disabled={isSubmitting}
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="minBidETH">Minimum Bid (ETH) *</label>
+            <input
+              type="number"
+              id="minBidETH"
+              name="minBidETH"
+              value={listingForm.minBidETH}
+              onChange={handleInputChange}
+              placeholder="0.015"
+              step="0.001"
+              min="0.001"
+              required
+              disabled={isSubmitting}
+            />
+          </div>
+        </div>
+
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="durationHours">Auction Duration (hours)</label>
+            <input
+              type="number"
+              id="durationHours"
+              name="durationHours"
+              value={listingForm.durationHours}
+              onChange={handleInputChange}
               min="1"
               required
               disabled={isSubmitting}
             />
           </div>
 
+          {/* Removed listing type selection - always "Bidding" */}
           <div className="form-group">
-            <label htmlFor="qualityGrade">Quality Grade</label>
-            <select
-              id="qualityGrade"
-              name="qualityGrade"
-              value={listingForm.qualityGrade}
-              onChange={handleInputChange}
-              disabled={isSubmitting}
-            >
-              <option value="A+">A+ (Premium)</option>
-              <option value="A">A (Good)</option>
-              <option value="B">B (Standard)</option>
-              <option value="C">C (Fair)</option>
-            </select>
+            <div className="fixed-value">
+              Bidding
+            </div>
           </div>
         </div>
 
-        <div className="form-row">
-          <div className="form-group">
-            <label htmlFor="location">Location *</label>
-            <input
-              type="text"
-              id="location"
-              name="location"
-              value={listingForm.location}
-              onChange={handleInputChange}
-              placeholder="Enter location/region"
-              required
-              disabled={isSubmitting}
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="harvestDate">Harvest Date</label>
-            <input
-              type="date"
-              id="harvestDate"
-              name="harvestDate"
-              value={listingForm.harvestDate}
-              onChange={handleInputChange}
-              disabled={isSubmitting}
-            />
-          </div>
-        </div>
+        {/* Removed MSP Fallback checkbox - always true */}
 
         <button 
           type="submit" 
@@ -197,25 +204,31 @@ const ListingCard = ({ listing, isOwner, onCancelListing }) => {
       </div>
       
       <div className="listing-details">
-        <h3>{listing.produceType}</h3>
+        <h3>{listing.cropType}</h3>
         <div className="listing-info">
           <div className="info-item">
             <span className="label">Quantity:</span>
-            <span className="value">{listing.quantity} {listing.unit}</span>
+            <span className="value">{listing.quantity} kg</span>
           </div>
           <div className="info-item">
-            <span className="label">Price:</span>
-            <span className="value">₹{listing.price}/kg</span>
+            <span className="label">Min Bid:</span>
+            <span className="value">{listing.minBidETH} ETH</span>
           </div>
           <div className="info-item">
-            <span className="label">Quality:</span>
-            <span className={`value grade-${listing.qualityGrade}`}>
-              {listing.qualityGrade}
-            </span>
+            <span className="label">Quality Score:</span>
+            <span className="value">{listing.qualityScore}/10</span>
           </div>
           <div className="info-item">
-            <span className="label">Location:</span>
-            <span className="value">{listing.location}</span>
+            <span className="label">Duration:</span>
+            <span className="value">{listing.durationHours} hours</span>
+          </div>
+          <div className="info-item">
+            <span className="label">Type:</span>
+            <span className="value">Bidding</span> {/* Always shows "Bidding" */}
+          </div>
+          <div className="info-item">
+            <span className="label">MSP Fallback:</span>
+            <span className="value">Yes</span> {/* Always shows "Yes" */}
           </div>
           <div className="info-item">
             <span className="label">Listed:</span>
@@ -288,7 +301,9 @@ const ProducePage = () => {
       listingId: newListingId,
       ...listingData,
       timestamp: new Date().toISOString().split('T')[0],
-      status: 'active'
+      status: 'active',
+      listingTypeIndex: 1, // Always set to 1 for "Bidding"
+      mspFallback: true // Always true
     };
 
     // Add to active listings and my listings

@@ -1,6 +1,6 @@
 import { ethers } from 'ethers'; 
 // Assuming 'contract' is your initialized Ethers.js contract object
-import contract from './SmartContract';
+import {contract} from './SmartContract';
 
 
 
