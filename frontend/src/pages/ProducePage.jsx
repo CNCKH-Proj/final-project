@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import './ProducePage.css';
+import fetchFarmerActiveListingsWithDetails from "../smart-contracts/getLsitingbyid"
 
 // CreateListingForm Component
+
+
 const CreateListingForm = ({ onCreateListing }) => {
   const [listingForm, setListingForm] = useState({
     produceType: '',
@@ -265,6 +268,7 @@ const ListingsGrid = ({ activeListings, myListings, onCancelListing }) => {
   );
 };
 
+const mockListings = await fetchFarmerActiveListingsWithDetails();
 // Main ProducePage Component
 const ProducePage = () => {
   const [activeListings, setActiveListings] = useState([]);
@@ -272,41 +276,6 @@ const ProducePage = () => {
 
   // Mock data for demonstration
   useEffect(() => {
-    const mockListings = [
-      {
-        listingId: 'LIST001',
-        produceType: 'Wheat',
-        quantity: '1000',
-        unit: 'kg',
-        price: '25',
-        qualityGrade: 'A',
-        location: 'Punjab',
-        timestamp: '2025-01-15',
-        status: 'active'
-      },
-      {
-        listingId: 'LIST002',
-        produceType: 'Rice',
-        quantity: '500',
-        unit: 'kg',
-        price: '35',
-        qualityGrade: 'B',
-        location: 'Haryana',
-        timestamp: '2025-01-16',
-        status: 'active'
-      },
-      {
-        listingId: 'LIST003',
-        produceType: 'Cotton',
-        quantity: '200',
-        unit: 'kg',
-        price: '80',
-        qualityGrade: 'A+',
-        location: 'Gujarat',
-        timestamp: '2025-01-14',
-        status: 'active'
-      }
-    ];
     
     setActiveListings(mockListings);
   }, []);
