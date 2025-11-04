@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import "./TraderDashboard.css";
-import { contract } from '../smart-contracts/SmartContract';
+import { contract, contract_write } from '../smart-contracts/SmartContract';
 import { ethers } from 'ethers';
 
 const TraderDashboard = () => {
@@ -122,7 +122,7 @@ const TraderDashboard = () => {
     if (bidAmount) {
       try {
         // Here you would call your smart contract to place a bid
-        // Example: await contract.placeBid(crop.rawData.id, { value: ethers.parseEther(bidAmount) });
+        await contract_write.placeBid(crop.rawData.id, { value: ethers.parseEther(bidAmount) });
         
         // For now, we'll simulate the bid
         setMyBids([...myBids, { 
