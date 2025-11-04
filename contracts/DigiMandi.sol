@@ -289,31 +289,40 @@ function setMSP(string memory _cropType, uint256 _price) external onlyOwner {
  * @dev Iterates through all listings and filters by status and farmer address.
  * @return activeFarmerListings Array of uint256 listing IDs.
  */
-function getActiveListingsByFarmer() external view returns (uint256[] memory activeFarmerListings) {
-    uint256 count = 0;
-    address caller = msg.sender;
-    
-    // First pass: Count how many active listings belong to the caller
-    for (uint256 i = 1; i <= listingCounter; i++) {
-        // Check for Active status AND farmer matching the caller
-        if (listings[i].status == ListingStatus.Active && listings[i].farmer == caller) {
-            count++;
+ function getActiveListingsByFarmer(
+    address _farmer // ⬅️ The essential argument required for filtering
+) 
+    public 
+    view 
+    returns (uint256[] memory) 
+{
+    // PASS 1: Calculate the exact size needed for the result array
+    uint256 activeCount = 0;
+    for (uint256 id = 1; id <= listingCounter; id++) {
+        // Check if the listing belongs to the farmer AND is Active (Status 0)
+        if (listings[id].farmer == _farmer && listings[id].status == ListingStatus.Active) {
+            activeCount++;
         }
     }
-    
-    activeFarmerListings = new uint256[](count);
+
+    // PASS 2: Create the array in memory and populate it
+    uint256[] memory farmerListingIds = new uint256[](activeCount);
     uint256 currentIndex = 0;
     
-    // Second pass: Populate the array with the found listing IDs
-    for (uint256 i = 1; i <= listingCounter; i++) {
-        if (listings[i].status == ListingStatus.Active && listings[i].farmer == caller) {
-            activeFarmerListings[currentIndex] = i;
+    // We iterate again, this time filling the array
+    for (uint256 id = 1; id <= listingCounter; id++) {
+        if (listings[id].farmer == _farmer && listings[id].status == ListingStatus.Active) {
+            // Safety break just in case, though it should equal activeCount
+            if (currentIndex >= activeCount) break; 
+            
+            farmerListingIds[currentIndex] = id;
             currentIndex++;
         }
     }
     
-    return activeFarmerListings;
+    return farmerListingIds;
 }
+
 /**
  * @notice Returns the IDs of all active ProduceListings of type 'Contract' created by the caller.
  * @dev Filters by status, farmer address, and ListingType.Contract.
