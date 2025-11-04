@@ -233,7 +233,7 @@ function setMSP(string memory _cropType, uint256 _price) external onlyOwner {
         emit QualityVerified(listingId, _ipfsHash);
     }
     
-    function getActiveListings() external view returns (uint256[] memory) {
+    function getActiveListings() public view returns (uint256[] memory) {
         uint256 activeCount = 0;
         
         for (uint256 i = 1; i <= listingCounter; i++) {
