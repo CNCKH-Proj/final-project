@@ -1,6 +1,6 @@
 import { ethers } from 'ethers'; 
 // Assuming 'contract' is your initialized Ethers.js contract object
-import {contract} from './SmartContract';
+import {contract, signer} from './SmartContract';
 
 
 
@@ -8,7 +8,8 @@ import {contract} from './SmartContract';
 async function fetchFarmerActiveListingsWithDetails() {
     try {
         // 1. Get the array of Listing IDs
-        const listingIDs = await contract.getActiveListingsByFarmer();
+        const addy = await signer.getAddress();
+        const listingIDs = await contract.getActiveListingsByFarmer(addy);
         
         console.log(`Found ${listingIDs.length} active listing IDs.`);
 

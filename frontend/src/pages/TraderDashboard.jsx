@@ -1,16 +1,53 @@
-import React, { useState } from 'react';
-import "./TraderDashboard.css"
+import React, { useState, useEffect } from 'react';
+import "./TraderDashboard.css";
+import { contract } from '../smart-contracts/SmartContract';
 
 const TraderDashboard = () => {
   const [activeTab, setActiveTab] = useState('bidding');
   const [selectedCrop, setSelectedCrop] = useState(null);
+  const [availableCrops, setAvailableCrops] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [bidAmount, setBidAmount] = useState('');
+  const [myBids, setMyBids] = useState([]);
 
-  // Sample data without farmer names
-  const availableCrops = [
-    { id: 1, crop: 'Rice', quantity: '500 kg', basePrice: '₹15,000', quality: 'Grade A', location: 'Punjab', endTime: '2 hours' },
-    { id: 2, crop: 'Wheat', quantity: '1000 kg', basePrice: '₹22,000', quality: 'Grade A', location: 'Haryana', endTime: '5 hours' },
-    { id: 3, crop: 'Cotton', quantity: '300 kg', basePrice: '₹18,000', quality: 'Grade B', location: 'Gujarat', endTime: '1 hour' }
-  ];
+  // Fetch active listings from blockchain
+  useEffect(() => {
+    const fetchActiveListings = async () => {
+      try {
+        setLoading(true);
+        const listings = await contract.getActiveListings();
+        console.log("Active listings from blockchain:", listings);
+        
+        // Transform blockchain data to match our UI format
+        const transformedListings = listings.map((listing, index) => ({
+          id: listing.listingId || index,
+          crop: listing.cropType || 'Unknown Crop',
+          quantity: `${listing.quantity || '0'} kg`,
+          basePrice: `${listing.minBidETH || '0'} ETH`,
+          quality: `Grade ${listing.qualityScore || 'N/A'}`,
+          endTime: `${listing.durationHours || '0'} hours`,
+          // Include raw blockchain data for bidding
+          rawData: listing
+        }));
+
+        console.log(listings);
+        
+        setAvailableCrops(transformedListings);
+      } catch (error) {
+        console.error('Error fetching active listings:', error);
+        // Fallback to sample data if blockchain call fails
+        setAvailableCrops([
+          { id: 1, crop: 'Rice', quantity: '500 kg', basePrice: '₹15,000', quality: 'Grade A', location: 'Punjab', endTime: '2 hours' },
+          { id: 2, crop: 'Wheat', quantity: '1000 kg', basePrice: '₹22,000', quality: 'Grade A', location: 'Haryana', endTime: '5 hours' },
+          { id: 3, crop: 'Cotton', quantity: '300 kg', basePrice: '₹18,000', quality: 'Grade B', location: 'Gujarat', endTime: '1 hour' }
+        ]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchActiveListings();
+  }, []);
 
   const contractRequests = [
     { id: 1, crop: 'Tomatoes', quantity: '2000 kg', deliveryDate: '15 Dec 2025', qualityReq: 'Grade A', maxPrice: '₹40/kg' },
@@ -23,15 +60,26 @@ const TraderDashboard = () => {
     { id: 3, crop: 'Maize', shareSize: '30%', expectedYield: '1200 kg', preLockPrice: '₹18,000', harvestDate: 'February 2026', location: 'Karnataka' }
   ];
 
-  const [bidAmount, setBidAmount] = useState('');
-  const [myBids, setMyBids] = useState([]);
-
-  const handlePlaceBid = (crop) => {
+  const handlePlaceBid = async (crop) => {
     if (bidAmount) {
-      setMyBids([...myBids, { cropId: crop.id, amount: bidAmount, crop: crop.crop }]);
-      alert(`Bid of ${bidAmount} placed for ${crop.crop}`);
-      setBidAmount('');
-      setSelectedCrop(null);
+      try {
+        // Here you would call your smart contract to place a bid
+        // Example: await contract.placeBid(crop.rawData.listingId, bidAmount);
+        
+        // For now, we'll simulate the bid
+        setMyBids([...myBids, { 
+          cropId: crop.id, 
+          amount: bidAmount, 
+          crop: crop.crop,
+          listingId: crop.rawData?.listingId 
+        }]);
+        alert(`Bid of ${bidAmount} ETH placed for ${crop.crop}`);
+        setBidAmount('');
+        setSelectedCrop(null);
+      } catch (error) {
+        console.error('Error placing bid:', error);
+        alert('Failed to place bid. Please try again.');
+      }
     }
   };
 
@@ -42,6 +90,17 @@ const TraderDashboard = () => {
   const handleBuyShare = (share) => {
     alert(`Purchasing ${share.shareSize} share of ${share.crop}`);
   };
+
+  if (loading) {
+    return (
+      <div className="dashboard-container">
+        <div className="loading-container">
+          <div className="loading-spinner"></div>
+          <p>Loading available crops...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="dashboard-container">
@@ -58,7 +117,7 @@ const TraderDashboard = () => {
           className={`nav-btn ${activeTab === 'bidding' ? 'active' : ''}`}
           onClick={() => setActiveTab('bidding')}
         >
-          📊 Bidding
+          📊 Bidding ({availableCrops.length})
         </button>
         <button 
           className={`nav-btn ${activeTab === 'contracts' ? 'active' : ''}`}
@@ -81,56 +140,70 @@ const TraderDashboard = () => {
             <div className="section-header">
               <h2>Available Crops for Bidding</h2>
               <p>Place your bids on fresh produce. Highest bid wins!</p>
+              <div className="stats-info">
+                <span className="stat-badge">{availableCrops.length} Active Listings</span>
+              </div>
             </div>
             
-            <div className="cards-grid">
-              {availableCrops.map(crop => (
-                <div key={crop.id} className="card crop-card">
-                  <div className="card-header">
-                    <h3>{crop.crop}</h3>
-                    <span className="quality-badge">{crop.quality}</span>
-                  </div>
-                  <div className="card-body">
-                    <p><strong>Quantity:</strong> {crop.quantity}</p>
-                    <p><strong>Base Price:</strong> {crop.basePrice}</p>
-                    <p><strong>Location:</strong> {crop.location}</p>
-                    <p className="time-left">⏱️ Ends in: {crop.endTime}</p>
-                  </div>
-                  <div className="card-footer">
-                    {selectedCrop === crop.id ? (
-                      <div className="bid-input-group">
-                        <input 
-                          type="number" 
-                          placeholder="Enter bid amount"
-                          value={bidAmount}
-                          onChange={(e) => setBidAmount(e.target.value)}
-                          className="bid-input"
-                        />
+            {availableCrops.length === 0 ? (
+              <div className="no-listings">
+                <p>No active crop listings available at the moment.</p>
+              </div>
+            ) : (
+              <div className="cards-grid">
+                {availableCrops.map(crop => (
+                  <div key={crop.id} className="card crop-card">
+                    <div className="card-header">
+                      <h3>{crop.crop}</h3>
+                      <span className="quality-badge">{crop.quality}</span>
+                    </div>
+                    <div className="card-body">
+                      <p><strong>Quantity:</strong> {crop.quantity}</p>
+                      <p><strong>Base Price:</strong> {crop.basePrice}</p>
+                      <p><strong>Location:</strong> {crop.location}</p>
+                      <p className="time-left">⏱️ Ends in: {crop.deadline}</p>
+                      {crop.rawData?.mspFallback && (
+                        <p className="msp-badge">🛡️ MSP Protected</p>
+                      )}
+                    </div>
+                    <div className="card-footer">
+                      {selectedCrop === crop.id ? (
+                        <div className="bid-input-group">
+                          <input 
+                            type="number" 
+                            placeholder="Enter bid amount (ETH)"
+                            value={bidAmount}
+                            onChange={(e) => setBidAmount(e.target.value)}
+                            className="bid-input"
+                            step="0.001"
+                            min="0.001"
+                          />
+                          <button 
+                            onClick={() => handlePlaceBid(crop)}
+                            className="btn btn-primary"
+                          >
+                            Confirm Bid
+                          </button>
+                          <button 
+                            onClick={() => setSelectedCrop(null)}
+                            className="btn btn-secondary"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
                         <button 
-                          onClick={() => handlePlaceBid(crop)}
+                          onClick={() => setSelectedCrop(crop.id)}
                           className="btn btn-primary"
                         >
-                          Confirm Bid
+                          Place Bid
                         </button>
-                        <button 
-                          onClick={() => setSelectedCrop(null)}
-                          className="btn btn-secondary"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    ) : (
-                      <button 
-                        onClick={() => setSelectedCrop(crop.id)}
-                        className="btn btn-primary"
-                      >
-                        Place Bid
-                      </button>
-                    )}
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
 
             {myBids.length > 0 && (
               <div className="my-bids-section">
@@ -139,7 +212,7 @@ const TraderDashboard = () => {
                   {myBids.map((bid, index) => (
                     <div key={index} className="bid-item">
                       <span>{bid.crop}</span>
-                      <span className="bid-amount">₹{bid.amount}</span>
+                      <span className="bid-amount">{bid.amount} ETH</span>
                       <span className="bid-status">Pending</span>
                     </div>
                   ))}

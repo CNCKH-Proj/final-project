@@ -281,18 +281,25 @@ const ListingsGrid = ({ activeListings, myListings, onCancelListing }) => {
   );
 };
 
-const mockListings = await fetchFarmerActiveListingsWithDetails();
+
 // Main ProducePage Component
 const ProducePage = () => {
   const [activeListings, setActiveListings] = useState([]);
   const [myListings, setMyListings] = useState([]);
 
   // Mock data for demonstration
-  useEffect(() => {
-    
-    setActiveListings(mockListings);
-  }, []);
-
+        
+        const loadListings = async () => {
+            const data = await fetchFarmerActiveListingsWithDetails(); 
+            // Call the async function
+            setActiveListings(data);
+        };
+        
+        loadListings();
+        
+        // Optional: Call loadListings() again after a successful write transaction 
+        // to instantly update the list without a manual refresh.s
+  
   const createProductListing = (listingData) => {
     // Generate unique listing ID (in real app, this would come from blockchain)
     const newListingId = `LIST${String(activeListings.length + 1).padStart(3, '0')}`;

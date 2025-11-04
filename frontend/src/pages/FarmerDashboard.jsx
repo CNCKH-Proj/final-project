@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './FarmerDashboard.css';
+import getActiveListingsByFarmer from "../smart-contracts/getLsitingbyid"
+import { signer } from '../smart-contracts/SmartContract';
 
 const FarmerDashboard = () => {
   const navigate = useNavigate();
@@ -13,20 +15,9 @@ const FarmerDashboard = () => {
     totalEarnings: '₹0'
   });
 
-  // Fetch user data from localStorage and database
+  // Fetch user data from localStorage and farmer listings
   useEffect(() => {
-    const listingIDs = async function getActiveFarmerListings() {
-    try {
-        // The call uses the connected user's wallet as msg.sender
-        const listingIDs = await contract.getActiveListingsByFarmer();
-        
-        console.log("Farmer's active listing IDs:", listingIDs); 
-        return listingIDs;
-    } catch (error) {
-        console.error("Error fetching listings:", error);
-    }
-    }
-    const fetchUserData = async () => {
+    const fetchUserDataAndListings = async () => {
       try {
         // Get user data from localStorage (set during login/signup)
         const storedUser = JSON.parse(localStorage.getItem('user'));
@@ -34,13 +25,32 @@ const FarmerDashboard = () => {
         if (storedUser) {
           setUserData(storedUser);
           
-          // If you want to fetch fresh data from the database, you can call your backend API here
-          // For now, we'll use the stored data and simulate some stats
-          setFarmerStats({
-            totalListings: listingIDs.length,
-            activeContracts: 5,
-            cropShares: 3,
-          });
+          try {
+            // Get farmer's address
+            const farmerAddress = await signer.getAddress();
+            
+            // Fetch active listings for this farmer
+            const listingIDs = await getActiveListingsByFarmer(farmerAddress);
+            
+            console.log("Farmer's active listing IDs:", listingIDs);
+            
+            // Update stats with real data
+            setFarmerStats({
+              totalListings: listingIDs.length,
+              activeContracts: 5, // You can update this with real contract data later
+              cropShares: 3, // You can update this with real crop shares data later
+              totalEarnings: '₹0'
+            });
+          } catch (listingError) {
+            console.error('Error fetching listings:', listingError);
+            // If listing fetch fails, use default values
+            setFarmerStats({
+              totalListings: 0,
+              activeContracts: 5,
+              cropShares: 3,
+              totalEarnings: '₹0'
+            });
+          }
         } else {
           // If no user data found, redirect to login
           navigate('/login');
@@ -52,7 +62,7 @@ const FarmerDashboard = () => {
       }
     };
 
-    fetchUserData();
+    fetchUserDataAndListings();
   }, [navigate]);
 
   // Function to get display name
@@ -154,10 +164,6 @@ const FarmerDashboard = () => {
             <p>Crop Shares</p>
           </div>
         </div>
-
-
-
-
       </div>
 
       {/* Quick Actions */}

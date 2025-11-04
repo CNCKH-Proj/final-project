@@ -3,7 +3,7 @@ import DIGI_MANDI_ARTIFACT from '../artifacts/contracts/DigiMandi.sol/DigiMandi.
 
 // Use the .abi property of the imported artifact object
 const DIGI_MANDI_ABI = DIGI_MANDI_ARTIFACT.abi;// --- YOUR CONTRACT DETAILS ---
-const CONTRACT_ADDRESS = '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0'; 
+const CONTRACT_ADDRESS = '0x5FbDB2315678afecb367f032d93F642f64180aa3'; 
 // --- CONNECTION SETUP ---
 // A Provider is the read-only connection to the blockchain node.
 // If the user has MetaMask installed:
@@ -16,4 +16,4 @@ const signer = await provider.getSigner();
 const contract = new ethers.Contract(CONTRACT_ADDRESS, DIGI_MANDI_ABI, provider);
 const contract_write = new ethers.Contract(CONTRACT_ADDRESS, DIGI_MANDI_ABI, signer);
 
-export {contract, contract_write};
+export {contract, contract_write, provider, signer};
